@@ -5,8 +5,8 @@ namespace Base {
     DrivetrainSubsystem::DrivetrainSubsystem() {
         driveRF.SetInverted(true);
         driveRR.SetInverted(false);
-        driveLF.SetInverted(true);
-        driveLR.SetInverted(false);
+        driveLF.SetInverted(false);
+        driveLR.SetInverted(true);
     }
 
     void DrivetrainSubsystem::setDrivePowers(double xPower, double yPower, double headingPower) {

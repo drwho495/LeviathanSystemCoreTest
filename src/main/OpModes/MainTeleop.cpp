@@ -21,6 +21,8 @@ namespace OpModes {
 			gamepad1.GetAxis(wpi::Gamepad::Axis::RIGHT_X)
 		);
 
+		std::cout << "Test\n";
+
 		robot.update();
 	}
 
