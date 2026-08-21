@@ -3,10 +3,14 @@
 
 namespace Base {
     DrivetrainSubsystem::DrivetrainSubsystem() {
-        driveRF.SetInverted(true);
-        driveRR.SetInverted(false);
-        driveLF.SetInverted(false);
-        driveLR.SetInverted(true);
+        driveRF1.SetInverted(true);
+        driveRR1.SetInverted(false);
+        driveLF1.SetInverted(false);
+        driveLR1.SetInverted(true);
+
+        // setDriveRF = [this](double power) {
+        //     this->driveRF1.SetThrottle(power);
+        // };
     }
 
     void DrivetrainSubsystem::setDrivePowers(double xPower, double yPower, double headingPower) {
