@@ -9,7 +9,6 @@ namespace OpModes {
 	MainTeleop::~MainTeleop() = default;
 
 	void MainTeleop::Start() {
-		// wpi::SmartDashboard::PutString("OpMode Running.", "");
 	}
 
 	void MainTeleop::Periodic() {

@@ -6,6 +6,7 @@
 
 #include "Base/RobotManager.h"
 #include "wpi/opmode/PeriodicOpMode.hpp"
+#include "wpi/driverstation/Gamepad.hpp"
 
 namespace OpModes {
 	class MainTeleop : public wpi::PeriodicOpMode {

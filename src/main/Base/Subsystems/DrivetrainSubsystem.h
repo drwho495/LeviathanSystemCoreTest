@@ -54,43 +54,43 @@ namespace Base {
             wpi::OnboardIMU imu {wpi::OnboardIMU::MountOrientation::FLAT};
 
 			first::a301::A301 driveLF1 {HAL_CANBusMap::HAL_CAN_BUS_D0};
-			// first::a301::A301 driveLF2 {HAL_CANBusMap::HAL_CAN_BUS_D1};
+			first::a301::A301 driveLF2 {HAL_CANBusMap::HAL_CAN_BUS_D1};
 			
             first::a301::A301 driveLR1 {HAL_CANBusMap::HAL_CAN_BUS_D2};
-			// first::a301::A301 driveLR2 {HAL_CANBusMap::HAL_CAN_BUS_D3};
+			first::a301::A301 driveLR2 {HAL_CANBusMap::HAL_CAN_BUS_D3};
 			
             first::a301::A301 driveRF1 {HAL_CANBusMap::HAL_CAN_BUS_D4};
-			// first::a301::A301 driveRF2 {HAL_CANBusMap::HAL_CAN_BUS_D5};
+			first::a301::A301 driveRF2 {HAL_CANBusMap::HAL_CAN_BUS_D5};
 			
             first::a301::A301 driveRR1 {HAL_CANBusMap::HAL_CAN_BUS_D6};
-			// first::a301::A301 driveRR2 {HAL_CANBusMap::HAL_CAN_BUS_D7};
+			first::a301::A301 driveRR2 {HAL_CANBusMap::HAL_CAN_BUS_D7};
 
-            // std::function<void(double)> setPowerDriveLF = [this](const double& power) {
-            //     driveLF1.SetThrottle(power);
-            //     driveLF2.SetThrottle(power);
-            // };
+            std::function<void(double)> setPowerDriveLF = [this](double power) {
+                driveLF1.SetThrottle(power);
+                driveLF2.SetThrottle(power);
+            };
 
-            // std::function<void(double)> setPowerDriveLR = [this](const double& power) {
-            //     driveLR1.SetThrottle(power);
-            //     driveLR2.SetThrottle(power);
-            // };
+            std::function<void(double)> setPowerDriveLR = [this](double power) {
+                driveLR1.SetThrottle(power);
+                driveLR2.SetThrottle(power);
+            };
 
-            // std::function<void(double)> setPowerDriveRF = [this](const double& power) {
-            //     driveRF1.SetThrottle(power);
-            //     driveRF2.SetThrottle(power);
-            // };
+            std::function<void(double)> setPowerDriveRF = [this](double power) {
+                driveRF1.SetThrottle(power);
+                driveRF2.SetThrottle(power);
+            };
 
-            // std::function<void(double)> setPowerDriveRR = [this](const double& power) {
-            //     driveRR1.SetThrottle(power);
-            //     driveRR2.SetThrottle(power);
-            // };
+            std::function<void(double)> setPowerDriveRR = [this](double power) {
+                driveRR1.SetThrottle(power);
+                driveRR2.SetThrottle(power);
+            };
 
-            // wpi::MecanumDrive driveBase {
-            //     setPowerDriveLF,
-            //     setPowerDriveLR,
-            //     setPowerDriveRF,
-            //     setPowerDriveRR
-            // };
+            wpi::MecanumDrive driveBase {
+                setPowerDriveLF,
+                setPowerDriveLR,
+                setPowerDriveRF,
+                setPowerDriveRR
+            };
 
             wpi::MecanumDrive driveBase {
                 driveLF1,

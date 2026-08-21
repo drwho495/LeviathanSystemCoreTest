@@ -1,6 +1,5 @@
 #pragma once
 #include "Subsystems/DrivetrainSubsystem.h"
-#include "wpi/driverstation/Gamepad.hpp"
 
 namespace Base {
     class RobotManager {
@@ -8,7 +7,6 @@ namespace Base {
             RobotManager();
 
             void update();
-
             void setTeleopDrivePowers(double xPower, double yPower, double headingPower);
 
             const wpi::math::Rotation3d& getDrivetrainRotation() const {
