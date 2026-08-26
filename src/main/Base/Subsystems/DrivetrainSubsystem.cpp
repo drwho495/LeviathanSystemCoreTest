@@ -4,13 +4,18 @@
 namespace Base {
     DrivetrainSubsystem::DrivetrainSubsystem() {
         driveRF1.SetInverted(true);
-        driveRR1.SetInverted(false);
+        driveRR1.SetInverted(true);
         driveLF1.SetInverted(false);
-        driveLR1.SetInverted(true);
+        driveLR1.SetInverted(false);
 
-        // setDriveRF = [this](double power) {
-        //     this->driveRF1.SetThrottle(power);
-        // };
+        driveLF2.SetInverted(driveLF1.GetInverted());
+        driveLR2.SetInverted(driveLR1.GetInverted());
+        driveRF2.SetInverted(driveRF1.GetInverted());
+        driveRR2.SetInverted(driveRR1.GetInverted());
+    }
+
+    void DrivetrainSubsystem::resetYaw() {
+        imu.ResetYaw();
     }
 
     void DrivetrainSubsystem::setDrivePowers(double xPower, double yPower, double headingPower) {
@@ -29,14 +34,15 @@ namespace Base {
                 driveBase.DriveCartesian(
                     teleopXPower,
                     teleopYPower,
-                    teleopHeadingPower
+                    -teleopHeadingPower,
+                    90_deg
                 );
             } else if (teleopPerspectivePolicy == TeleopPerspectivePolicy::FIELD_RELATIVE) {
                 driveBase.DriveCartesian(
                     teleopXPower,
                     teleopYPower,
-                    teleopHeadingPower,
-                    imuValue
+                    -teleopHeadingPower,
+                    (imuValue.RotateBy(-90_deg) * -1)
                 );
             }
         }

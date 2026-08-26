@@ -21,7 +21,9 @@ namespace OpModes {
 			gamepad1.GetAxis(wpi::Gamepad::Axis::RIGHT_X)
 		);
 
-		std::cout << "Test\n";
+		if (gamepad1.GetButtonPressed(wpi::Gamepad::Button::START)) {
+			robot.resetYaw();
+		}
 
 		robot.update();
 	}

@@ -16,4 +16,8 @@ namespace Base {
         drivetrain.update();
         intake.update();
     }
+
+    void RobotManager::resetYaw() {
+        drivetrain.resetYaw();
+    }
 }
