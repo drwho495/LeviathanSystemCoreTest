@@ -20,4 +20,16 @@ namespace Base {
     void RobotManager::resetYaw() {
         drivetrain.resetYaw();
     }
+
+    void RobotManager::openClaw() {
+        intake.openClaw();
+    }
+
+    void RobotManager::closeClaw() {
+        intake.closeClaw();
+    }
+
+    void RobotManager::toggleClaw() {
+        intake.toggleClaw();
+    }
 }

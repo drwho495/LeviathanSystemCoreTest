@@ -12,6 +12,7 @@ namespace OpModes {
 	}
 
 	void MainTeleop::Start() {
+		robot.openClaw();
 	}
 
 	void MainTeleop::Periodic() {
@@ -23,6 +24,10 @@ namespace OpModes {
 
 		if (gamepad1.GetButtonPressed(wpi::Gamepad::Button::START)) {
 			robot.resetYaw();
+		}
+
+		if (gamepad1.GetButtonPressed(wpi::Gamepad::Button::RIGHT_BUMPER)) {
+			robot.toggleClaw();
 		}
 
 		robot.update();

@@ -9,8 +9,14 @@ namespace Base {
             RobotManager();
 
             void update();
+            
             void resetYaw();
+            
             void setTeleopDrivePowers(double xPower, double yPower, double headingPower);
+            
+            void openClaw();
+            void closeClaw();
+            void toggleClaw();
 
         private:
             IntakeSubsystem intake;
